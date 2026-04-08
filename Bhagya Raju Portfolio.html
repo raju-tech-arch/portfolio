@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>J Bhagya Raju — Cloud &amp; DevOps Freelancer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0A0B;
+    --surface: #111113;
+    --surface2: #1A1A1D;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #F0EEE8;
+    --muted: #888785;
+    --accent: #00E5A0;
+    --accent2: #FF6B35;
+    --accent3: #6B7FFF;
+    --heading: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,11,0.85);
+    backdrop-filter: blur(16px);
+  }
+
+  .nav-logo {
+    font-family: var(--heading);
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--text); }
+
+  .nav-cta {
+    background: var(--accent) !important;
+    color: #0A0A0B !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+    transition: opacity 0.2s !important;
+  }
+
+  .nav-cta:hover { opacity: 0.85 !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,160,0.06) 0%, transparent 70%);
+    top: 10%;
+    right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,127,255,0.05) 0%, transparent 70%);
+    bottom: 10%;
+    left: -50px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(0,229,160,0.25);
+    background: rgba(0,229,160,0.06);
+    color: var(--accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  .badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: var(--heading);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 .line2 { color: var(--muted); }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0A0A0B;
+    font-family: var(--body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    padding: 0.85rem 2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); background: rgba(255,255,255,0.04); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat-num {
+    font-family: var(--heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+
+  .stat-num span { color: var(--accent); }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.4rem;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 3rem; position: relative; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: var(--heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    font-weight: 300;
+    margin-bottom: 3rem;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--surface); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .service-card {
+    background: var(--surface);
+    padding: 2.5rem;
+    transition: background 0.25s;
+  }
+
+  .service-card:hover { background: var(--surface2); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .icon-green { background: rgba(0,229,160,0.1); }
+  .icon-orange { background: rgba(255,107,53,0.1); }
+  .icon-purple { background: rgba(107,127,255,0.1); }
+  .icon-blue { background: rgba(56,189,248,0.1); }
+
+  .service-title {
+    font-family: var(--heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.5rem; }
+
+  .service-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tag {
+    font-size: 0.75rem;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    color: var(--muted);
+    padding: 0.25rem 0.7rem;
+    border-radius: 4px;
+  }
+
+  .service-price {
+    margin-top: 1.5rem;
+    font-family: var(--heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .service-price span { font-size: 0.8rem; font-weight: 400; color: var(--muted); font-family: var(--body); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--bg); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .skill-group { margin-bottom: 2rem; }
+
+  .skill-group-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name { font-size: 0.9rem; font-weight: 400; }
+
+  .skill-bar {
+    flex: 1;
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    margin: 0 1.5rem;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .skill-fill.animated { transform: scaleX(1); }
+
+  .skill-pct {
+    font-size: 0.8rem;
+    color: var(--muted);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* ── TOOLS GRID ── */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-chip {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    cursor: default;
+  }
+
+  .tool-chip:hover {
+    border-color: var(--border2);
+    color: var(--text);
+    background: var(--surface);
+  }
+
+  .tool-chip .tool-ico { font-size: 1.4rem; display: block; margin-bottom: 0.4rem; }
+
+  /* ── PROCESS ── */
+  #process { background: var(--surface); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+
+  .process-step {
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .process-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -8px;
+    top: 2.8rem;
+    color: var(--muted);
+    font-size: 1rem;
+    z-index: 1;
+  }
+
+  .step-num {
+    font-family: var(--heading);
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--border2);
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.04em;
+  }
+
+  .step-title {
+    font-family: var(--heading);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── PACKAGES ── */
+  #packages { background: var(--bg); }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .package-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    background: var(--surface);
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .package-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-3px);
+  }
+
+  .package-card.featured {
+    border-color: rgba(0,229,160,0.35);
+    background: linear-gradient(160deg, rgba(0,229,160,0.04) 0%, var(--surface) 60%);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 0; right: 0;
+    background: var(--accent);
+    color: #0A0A0B;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-bottom-left-radius: 8px;
+  }
+
+  .pkg-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .pkg-name {
+    font-family: var(--heading);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  .pkg-price {
+    font-family: var(--heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.03em;
+    margin: 1rem 0 0.25rem;
+  }
+
+  .pkg-price .currency { font-size: 1.2rem; vertical-align: super; color: var(--muted); }
+  .pkg-price .period { font-family: var(--body); font-size: 0.9rem; font-weight: 300; color: var(--muted); }
+
+  .pkg-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.6; }
+
+  .pkg-features { list-style: none; margin-bottom: 2rem; }
+
+  .pkg-features li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .pkg-features li:last-child { border-bottom: none; }
+
+  .check { color: var(--accent); flex-shrink: 0; font-size: 0.85rem; margin-top: 2px; }
+
+  .pkg-cta {
+    display: block;
+    text-align: center;
+    padding: 0.85rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .cta-outline {
+    border: 1px solid var(--border2);
+    color: var(--text);
+  }
+
+  .cta-outline:hover { background: var(--surface2); }
+
+  .cta-filled {
+    background: var(--accent);
+    color: #0A0A0B;
+  }
+
+  .cta-filled:hover { opacity: 0.88; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+
+  .contact-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin: 3rem 0;
+    text-align: left;
+  }
+
+  .contact-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+
+  .contact-card:hover { border-color: var(--border2); }
+
+  .contact-card-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-card-val {
+    font-size: 0.9rem;
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 6rem 1.5rem 4rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .process-step:not(:last-child)::after { display: none; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+<a class="nav-logo" href="#">JBR<span>.</span></a>
+<ul>
+<li><a href="#services">Services</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#packages">Packages</a></li>
+<li><a class="nav-cta" href="#contact">Hire Me</a></li>
+</ul>
+</nav>
+<!-- HERO -->
+<section class="hero">
+<div class="hero-grid-bg"></div>
+<div class="hero-glow"></div>
+<div class="hero-glow2"></div>
+<div class="hero-content">
+<div class="hero-badge">
+<span class="badge-dot"></span>
+      Available for freelance work
+    </div>
+<h1>
+      Cloud &amp; DevOps<br/>
+<span class="line2">Engineer for</span><br/>
+<em>Hire.</em>
+</h1>
+<p class="hero-sub">
+      I help startups and businesses keep their cloud infrastructure running 24/7 — deployments, incident management, AWS ops, and production reliability. 3 years, real enterprise experience.
+    </p>
+<div class="hero-actions">
+<a class="btn-primary" href="#packages">See Packages ↓</a>
+<a class="btn-ghost" href="mailto:bhagyaraju0304@gmail.com">bhagyaraju0304@gmail.com</a>
+</div>
+<div class="hero-stats">
+<div>
+<div class="stat-num">2<span>+</span></div>
+<div class="stat-label">Years experience</div>
+</div>
+<div>
+<div class="stat-num">US<span>-based</span></div>
+<div class="stat-label">Client experience</div>
+</div>
+<div>
+<div class="stat-num">24<span>/7</span></div>
+<div class="stat-label">SLA support</div>
+</div>
+<div>
+<div class="stat-num">99<span>%</span></div>
+<div class="stat-label">Uptime target</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SERVICES -->
+<section id="services">
+<div class="section-label">What I do</div>
+<h2 class="section-title">Services I Offer</h2>
+<p class="section-sub">Specialized in cloud ops, production reliability, and deployment automation for growing teams.</p>
+<div class="services-grid fade-up">
+<div class="service-card">
+<div class="service-icon icon-green">☁️</div>
+<div class="service-title">AWS Cloud Setup &amp; Management</div>
+<div class="service-desc">EC2 provisioning, security groups, RDS setup, S3 configuration, and ongoing cloud resource management for your application.</div>
+<div class="service-tags">
+<span class="tag">EC2</span><span class="tag">RDS</span><span class="tag">S3</span><span class="tag">Security Groups</span>
+</div>
+<div class="service-price">From $100 - $200 <span>/ project</span></div>
+</div>
+<div class="service-card">
+<div class="service-icon icon-orange">🚀</div>
+<div class="service-title">Deployment &amp; Release Management</div>
+<div class="service-desc">Manage your IIS deployments, CI/CD pipelines, and release cycles — zero-downtime releases and rollback strategies included.</div>
+<div class="service-tags">
+<span class="tag">IIS</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span><span class="tag">SVN</span>
+</div>
+<div class="service-price">From $80 - $150 <span>/ project</span></div>
+</div>
+<div class="service-card">
+<div class="service-icon icon-purple">🔥</div>
+<div class="service-title">Production Incident Support</div>
+<div class="service-desc">On-call production support, root cause analysis, 503/API failure diagnosis, Windows Service monitoring, and permanent fixes.</div>
+<div class="service-tags">
+<span class="tag">Log4net</span><span class="tag">Event Viewer</span><span class="tag">RCA</span><span class="tag">SLA</span>
+</div>
+<div class="service-price">From $30 - $50 <span>/ project</span></div>
+</div>
+<div class="service-card">
+<div class="service-icon icon-blue">🗄️</div>
+<div class="service-title">Database Operations &amp; Support</div>
+<div class="service-desc">PostgreSQL and SQL Server query optimization, schema management, query analysis, and performance troubleshooting via pgAdmin.</div>
+<div class="service-tags">
+<span class="tag">PostgreSQL</span><span class="tag">SQL Server</span><span class="tag">pgAdmin</span><span class="tag">Query Tuning</span>
+</div>
+<div class="service-price">From $70 - $120 <span>/ project</span></div>
+</div>
+</div>
+</section>
+<!-- SKILLS -->
+<section id="skills">
+<div class="section-label">Expertise</div>
+<h2 class="section-title">Technical Skills</h2>
+<div class="skills-layout">
+<div>
+<div class="skill-group fade-up">
+<div class="skill-group-title">Cloud &amp; Infrastructure</div>
+<div class="skill-item">
+<span class="skill-name">AWS (EC2, RDS, S3)</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="82" style="--w:0.82"></div></div>
+<span class="skill-pct">82%</span>
+</div>
+<div class="skill-item">
+<span class="skill-name">IIS Hosting</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="90"></div></div>
+<span class="skill-pct">90%</span>
+</div>
+<div class="skill-item">
+<span class="skill-name">Windows Services</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="88"></div></div>
+<span class="skill-pct">88%</span>
+</div>
+</div>
+<div class="skill-group fade-up">
+<div class="skill-group-title">Production &amp; Reliability</div>
+<div class="skill-item">
+<span class="skill-name">Incident Management</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="92"></div></div>
+<span class="skill-pct">92%</span>
+</div>
+<div class="skill-item">
+<span class="skill-name">Root Cause Analysis</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="87"></div></div>
+<span class="skill-pct">87%</span>
+</div>
+<div class="skill-item">
+<span class="skill-name">Log Monitoring</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="85"></div></div>
+<span class="skill-pct">85%</span>
+</div>
+</div>
+</div>
+<div>
+<div class="skill-group fade-up">
+<div class="skill-group-title">Deployment / DevOps</div>
+<div class="skill-item">
+<span class="skill-name">CI/CD (GitHub/GitLab)</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="75"></div></div>
+<span class="skill-pct">75%</span>
+</div>
+<div class="skill-item">
+<span class="skill-name">Git / SVN</span>
+<div class="skill-bar"><div class="skill-fill" data-pct="83"></div></div>
+<span class="skill-pct">83%</span>
+</div>
+</div>
+<div class="skill-group fade-up">
+<div class="skill-group-title">Tools &amp; Platforms</div>
+<div class="tools-grid" style="margin-top:1rem">
+<div class="tool-chip"><span class="tool-ico">🐘</span>PostgreSQL</div>
+<div class="tool-chip"><span class="tool-ico">🗃️</span>SQL Server</div>
+<div class="tool-chip"><span class="tool-ico">📬</span>Postman</div>
+<div class="tool-chip"><span class="tool-ico">🔍</span>SonarQube</div>
+<div class="tool-chip"><span class="tool-ico">📋</span>SharePoint</div>
+<div class="tool-chip"><span class="tool-ico">🏃</span>Agile/Kanban</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PROCESS -->
+<section id="process">
+<div class="section-label">How it works</div>
+<h2 class="section-title">My Process</h2>
+<div class="process-steps fade-up">
+<div class="process-step">
+<div class="step-num">01</div>
+<div class="step-title">Discovery Call</div>
+<div class="step-desc">We discuss your stack, pain points, and what you need. I assess scope and timelines.</div>
+</div>
+<div class="process-step">
+<div class="step-num">02</div>
+<div class="step-title">Proposal &amp; Quote</div>
+<div class="step-desc">I send a clear, itemized proposal with deliverables, timeline, and fixed pricing.</div>
+</div>
+<div class="process-step">
+<div class="step-num">03</div>
+<div class="step-title">Execution</div>
+<div class="step-desc">I get to work. You get regular updates and full transparency at every step.</div>
+</div>
+<div class="process-step">
+<div class="step-num">04</div>
+<div class="step-title">Handoff &amp; Support</div>
+<div class="step-desc">Delivery with documentation. Post-project support window included on all packages.</div>
+</div>
+</div>
+</section>
+<!-- PACKAGES -->
+<section id="packages">
+<div class="section-label">Pricing</div>
+<h2 class="section-title">Freelance Packages</h2>
+<p class="section-sub">Flat-rate packages for predictable budgets. Custom scope available on request.</p>
+<div class="packages-grid">
+<div class="package-card fade-up">
+<div class="pkg-label">Starter</div>
+<div class="pkg-name">Quick Fix</div>
+<div class="pkg-price">$30 - $50 / task</div>
+<div class="pkg-desc">Single incident or one-off task. Best for troubleshooting a specific issue.</div>
+<ul class="pkg-features">
+<li><span class="check">✓</span> 1 production issue / deployment task</li>
+<li><span class="check">✓</span> Root cause report</li>
+<li><span class="check">✓</span> 48-hour turnaround</li>
+<li><span class="check">✓</span> 3-day post-fix support</li>
+</ul>
+<a class="pkg-cta cta-outline" href="mailto:bhagyaraju0304@gmail.com?subject=Quick Fix Package">Get Started →</a>
+</div>
+<div class="package-card featured fade-up">
+<div class="featured-badge">Most Popular</div>
+<div class="pkg-label">Professional</div>
+<div class="pkg-name">Monthly Retainer</div>
+<div class="pkg-price">$300+ / month</div>
+<div class="pkg-desc">Ongoing cloud ops support — deployments, incidents, monitoring. Best for growing startups.</div>
+<ul class="pkg-features">
+<li><span class="check">✓</span> Up to 20 hrs/month support</li>
+<li><span class="check">✓</span> AWS ops &amp; deployment management</li>
+<li><span class="check">✓</span> Incident response &amp; RCA</li>
+<li><span class="check">✓</span> Log &amp; performance monitoring</li>
+<li><span class="check">✓</span> Weekly status reports</li>
+<li><span class="check">✓</span> Priority response (&lt; 4 hrs)</li>
+</ul>
+<a class="pkg-cta cta-filled" href="mailto:bhagyaraju0304@gmail.com?subject=Monthly Retainer Package">Hire Me This Month →</a>
+</div>
+<div class="package-card fade-up">
+<div class="pkg-label">Enterprise</div>
+<div class="pkg-name">Project-Based</div>
+<div class="pkg-price">$150+ / project</div>
+<div class="pkg-desc">End-to-end cloud setup, migration, or a defined delivery project. Scoped upfront.</div>
+<ul class="pkg-features">
+<li><span class="check">✓</span> Full AWS environment setup</li>
+<li><span class="check">✓</span> CI/CD pipeline implementation</li>
+<li><span class="check">✓</span> IIS / Windows Service config</li>
+<li><span class="check">✓</span> Database setup &amp; optimization</li>
+<li><span class="check">✓</span> Full handoff documentation</li>
+<li><span class="check">✓</span> 30-day post-delivery support</li>
+</ul>
+<a class="pkg-cta cta-outline" href="mailto:bhagyaraju0304@gmail.com?subject=Project Package Inquiry">Let's Talk Scope →</a>
+</div>
+</div>
+</section>
+<!-- CONTACT -->
+<section id="contact">
+<div class="contact-inner">
+<div class="section-label" style="justify-content:center">Get in touch</div>
+<h2 class="section-title">Ready to Work Together?</h2>
+<p class="section-sub" style="margin:1rem auto 0;text-align:center;max-width:380px;">Send me a message and I'll get back to you within 24 hours. Let's talk about your project.</p>
+<div class="contact-cards fade-up">
+<div class="contact-card">
+<div class="contact-card-label">Email</div>
+<div class="contact-card-val" style="color: var(--accent); font-size:0.8rem">bhagyaraju0304@gmail.com</div>
+</div>
+<div class="contact-card">
+<div class="contact-card-label">Phone</div>
+<div class="contact-card-val">+91 8018305744</div>
+</div>
+<div class="contact-card">
+<div class="contact-card-label">Location</div>
+<div class="contact-card-val">Bhubaneswar, Odisha</div>
+</div>
+<div class="contact-card">
+<div class="contact-card-label">Availability</div>
+<div class="contact-card-val" style="color: var(--accent)">Open to work ✓</div>
+</div>
+</div>
+<a class="btn-primary" href="mailto:bhagyaraju0304@gmail.com?subject=Freelance Inquiry" style="margin: 0 auto; display: inline-flex;">
+      Send Me an Email →
+    </a>
+</div>
+</section>
+<!-- FOOTER -->
+<footer>
+<div>© 2025 J Bhagya Raju · Cloud &amp; Production Engineer</div>
+<div>Bhubaneswar, Odisha · bhagyaraju0304@gmail.com</div>
+</footer>
+<script>
+  // Animate skill bars on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const fills = entry.target.querySelectorAll ? entry.target.querySelectorAll('.skill-fill') : [];
+        fills.forEach(fill => {
+          const pct = fill.dataset.pct / 100;
+          fill.style.width = fill.dataset.pct + '%';
+          setTimeout(() => fill.classList.add('animated'), 100);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Skill bar widths from data-pct
+  document.querySelectorAll('.skill-fill').forEach(fill => {
+    fill.style.width = (fill.dataset.pct || 80) + '%';
+  });
+
+  // Animate all skill fills when section enters view
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.skill-fill').forEach((fill, i) => {
+          setTimeout(() => fill.classList.add('animated'), i * 120);
+        });
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('#skills').forEach(el => skillObserver.observe(el));
+</script>
+</body>
+</html>
